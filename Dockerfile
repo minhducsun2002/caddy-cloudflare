@@ -1,7 +1,7 @@
-FROM alpine:3.22.2 as build
+FROM alpine:3.24.4 as build
 RUN apk add xcaddy git
-RUN xcaddy build v2.10.0 --with github.com/caddy-dns/cloudflare --output /caddy
+RUN xcaddy build v2.11.9 --with github.com/caddy-dns/cloudflare --output /caddy
 
-FROM caddy:2.10.0 as final
+FROM caddy:2.11.9 as final
 COPY --from=build /caddy /usr/bin/caddy
 
